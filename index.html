@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>恋爱人格图谱测试 | 发现你的关系模式</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff6b95;
+            --primary-light: #ffaec8;
+            --secondary: #6c5ce7;
+            --secondary-light: #a29bfe;
+            --accent: #00cec9;
+            --dark: #2d3436;
+            --light: #f7f9fc;
+            --gray: #dfe6e9;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 40px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 2.5rem;
+        }
+        
+        h2 {
+            color: var(--secondary);
+            margin: 25px 0 15px;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 20px 0 10px;
+            font-size: 1.4rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-size: 1.2rem;
+            color: #636e72;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 149, 0.3);
+            text-align: center;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 149, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+        }
+        
+        .center {
+            text-align: center;
+        }
+        
+        .question-container {
+            display: none;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .question:last-child {
+            border-bottom: none;
+        }
+        
+        .question-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .options {
+            margin-top: 15px;
+        }
+        
+        .option {
+            display: block;
+            margin: 12px 0;
+            padding: 15px;
+            border: 2px solid var(--gray);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .option:hover {
+            border-color: var(--primary-light);
+            background: rgba(255, 174, 200, 0.05);
+        }
+        
+        .option.selected {
+            border-color: var(--primary);
+            background: rgba(255, 107, 149, 0.08);
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: var(--gray);
+            border-radius: 4px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .result-container {
+            display: none;
+        }
+        
+        .result-header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--gray);
+            margin-bottom: 30px;
+        }
+        
+        .personality-type {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+        
+        .personality-subtitle {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .radar-chart-container {
+            width: 100%;
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .radar-chart {
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .dimensions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .dimension {
+            background: var(--light);
+            padding: 15px;
+            border-radius: var(--radius);
+            border-left: 5px solid var(--accent);
+        }
+        
+        .dimension-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .dimension-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: white;
+        }
+        
+        .dimension-score {
+            font-weight: bold;
+            color: var(--primary);
+            margin-left: auto;
+        }
+        
+        .strengths, .guidance, .methods {
+            margin: 40px 0;
+        }
+        
+        .strength-item, .guidance-item, .method-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 20px 0;
+            padding: 20px;
+            background: var(--light);
+            border-radius: var(--radius);
+        }
+        
+        .strength-icon, .guidance-icon, .method-icon {
+            min-width: 50px;
+            height: 50px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .guidance-icon {
+            background: var(--secondary-light);
+        }
+        
+        .method-icon {
+            background: var(--accent);
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .radar-chart-container {
+                overflow-x: auto;
+            }
+        }
+        
+        .section-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .dimension-progress {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .dimension-progress .progress-bar {
+            flex-grow: 1;
+            margin: 0 10px;
+            height: 6px;
+        }
+        
+        .dimension-progress .score {
+            font-weight: bold;
+            color: var(--primary);
+            min-width: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 欢迎页面 -->
+        <div class="card" id="welcome-page">
+            <h1>恋爱人格图谱测试</h1>
+            <p class="intro">探索你独特的恋爱人格，理解你在亲密关系中的情感模式与行为倾向。通过21道精心设计的情境题，我们将为你绘制一幅细致的"恋爱人格图谱"。</p>
+            <p class="intro">本测试基于心理学中的依恋理论，结合关系沟通风格、冲突解决模式等多个研究维度，为你提供科学、深刻的自我认知。</p>
+            <div class="center">
+                <button class="btn" id="start-btn">开始测试</button>
+            </div>
+        </div>
+        
+        <!-- 测试页面 -->
+        <div class="card question-container" id="test-page">
+            <h2>恋爱人格测试</h2>
+            <p>请根据你的第一感觉选择最符合你的选项。</p>
+            
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            
+            <div id="questions">
+                <!-- 问题将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" id="prev-btn">上一题</button>
+                <button class="btn" id="next-btn">下一题</button>
+                <button class="btn" id="submit-btn" style="display: none;">完成测试</button>
+            </div>
+        </div>
+        
+        <!-- 结果页面 -->
+        <div class="result-container" id="result-page">
+            <div class="card">
+                <div class="result-header">
+                    <h2>你的恋爱人格图谱</h2>
+                    <div class="personality-type" id="personality-type">安全共建型伴侣</div>
+                    <div class="personality-subtitle" id="personality-subtitle">理性务实的人生合伙人</div>
+                    <p id="personality-description">你在关系中情绪稳定，善于沟通，能够坦诚表达需求，也能理性处理冲突。你视关系为需要共同经营的项目，是伴侣可靠的"人生合伙人"。</p>
+                </div>
+                
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-chart-radar"></i></div>
+                    <h2>维度分析</h2>
+                </div>
+                
+                <div class="radar-chart-container">
+                    <div class="radar-chart">
+                        <canvas id="radarCanvas" width="600" height="400"></canvas>
+                    </div>
+                </div>
+                
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-chart-bar"></i></div>
+                    <h2>维度得分详情</h2>
+                </div>
+                
+                <div class="dimensions" id="dimensions">
+                    <!-- 维度详情将通过JavaScript生成 -->
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-star"></i></div>
+                    <h2>你的关系优势</h2>
+                </div>
+                
+                <div class="strengths">
+                    <div id="strengths-list">
+                        <!-- 优势列表将通过JavaScript生成 -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="two-column">
+                <div class="card">
+                    <div class="section-header">
+                        <div class="section-icon"><i class="fas fa-hands-helping"></i></div>
+                        <h2>个性化指导</h2>
+                    </div>
+                    
+                    <div class="guidance">
+                        <div id="guidance-list">
+                            <!-- 指导列表将通过JavaScript生成 -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="section-header">
+                        <div class="section-icon"><i class="fas fa-tasks"></i></div>
+                        <h2>实用方法论</h2>
+                    </div>
+                    
+                    <div class="methods">
+                        <div id="methods-list">
+                            <!-- 方法论列表将通过JavaScript生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 完整的21道测试数据
+        const questions = [
+            {
+                text: "你与伴侣约定共进晚餐，对方已迟到30分钟且联系不上。你内心的想法更接近？",
+                options: [
+                    "有点担心他是不是出了什么事，并继续尝试联系",
+                    "感到失望和恼火，觉得他不够重视这次约会",
+                    "利用这段时间做自己的事，比如看书或处理工作",
+                    "开始胡思乱想，他是不是故意回避或有了其他安排"
+                ],
+                scores: [
+                    { anxiety: 2, avoidance: 1, expression: 3, sensitivity: 2, independence: 2, integration: 2 },
+                    { anxiety: 4, avoidance: 1, expression: 2, sensitivity: 4, independence: 1, integration: 3 },
+                    { anxiety: 1, avoidance: 4, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 2, expression: 2, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "当你感到压力巨大、情绪低落时，你通常如何处理与伴侣的关系？",
+                options: [
+                    "直接告诉伴侣你的感受，并希望得到安慰和支持",
+                    "非常需要伴侣的关注，但如果对方反应不及时会更难过",
+                    "倾向于自己消化情绪，不太愿意展现脆弱的一面",
+                    "想倾诉但又怕成为负担，会试探性地透露一些信息"
+                ],
+                scores: [
+                    { anxiety: 2, avoidance: 1, expression: 4, sensitivity: 2, independence: 2, integration: 3 },
+                    { anxiety: 4, avoidance: 1, expression: 3, sensitivity: 4, independence: 1, integration: 3 },
+                    { anxiety: 1, avoidance: 4, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 2, expression: 2, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "你如何看待在社交平台上公开你们的恋情？",
+                options: [
+                    "自然分享，认为这是关系的一部分但不是全部",
+                    "渴望公开宣告，并希望得到很多祝福和关注",
+                    "认为这是个人隐私，不需要向所有人展示",
+                    "想公开但又担心未来关系有变会尴尬"
+                ],
+                scores: [
+                    { anxiety: 1, avoidance: 1, expression: 3, sensitivity: 1, independence: 2, integration: 2 },
+                    { anxiety: 3, avoidance: 1, expression: 4, sensitivity: 3, independence: 1, integration: 4 },
+                    { anxiety: 1, avoidance: 4, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 2, expression: 2, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "在规划未来时，你认为伴侣的计划和你的计划应该如何关联？",
+                options: [
+                    "既有共同目标，也尊重彼此的个人发展空间",
+                    "希望尽可能融合，认为相爱的两人应该有一致的未来",
+                    "保持相对独立，认为每个人应该为自己的选择负责",
+                    "渴望融合但又害怕失去自我，常在依赖与独立间矛盾"
+                ],
+                scores: [
+                    { anxiety: 1, avoidance: 1, expression: 2, sensitivity: 1, independence: 3, integration: 3 },
+                    { anxiety: 3, avoidance: 1, expression: 2, sensitivity: 3, independence: 1, integration: 4 },
+                    { anxiety: 1, avoidance: 4, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 3, expression: 2, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "如果你的伴侣对一位颇具魅力的同事表示欣赏，你通常会？",
+                options: [
+                    "不太在意，信任伴侣也信任你们的关系",
+                    "感到不安，可能会追问细节或表达不满",
+                    "认为这是正常的人际欣赏，不会过度反应",
+                    "内心焦虑但可能不会直接表达，会暗中观察"
+                ],
+                scores: [
+                    { anxiety: 1, avoidance: 1, expression: 2, sensitivity: 1, independence: 3, integration: 2 },
+                    { anxiety: 4, avoidance: 1, expression: 3, sensitivity: 4, independence: 1, integration: 2 },
+                    { anxiety: 1, avoidance: 3, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 2, expression: 1, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "当你们为一件小事争执时，你最不可能出现的反应是？",
+                options: [
+                    "冷静沟通，尝试理解对方立场并寻找解决方案",
+                    "情绪激动，希望对方立刻认识到你的感受",
+                    "选择暂时回避，等双方冷静后再讨论",
+                    "反复思考争执细节，担心关系会受影响"
+                ],
+                scores: [
+                    { anxiety: 1, avoidance: 1, expression: 3, sensitivity: 1, independence: 2, integration: 2 },
+                    { anxiety: 4, avoidance: 1, expression: 3, sensitivity: 4, independence: 1, integration: 2 },
+                    { anxiety: 2, avoidance: 4, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 2, expression: 2, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "你如何描述你与伴侣的日常沟通模式？",
+                options: [
+                    "开放而直接，能够分享想法和感受",
+                    "情感丰富，有时会因为情绪而影响沟通效果",
+                    "理性务实，更多讨论事实而非感受",
+                    "谨慎小心，常常思考什么该说什么不该说"
+                ],
+                scores: [
+                    { anxiety: 1, avoidance: 1, expression: 4, sensitivity: 2, independence: 2, integration: 3 },
+                    { anxiety: 3, avoidance: 1, expression: 3, sensitivity: 4, independence: 1, integration: 3 },
+                    { anxiety: 1, avoidance: 3, expression: 2, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 2, expression: 1, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "在亲密关系（如拥抱、接吻）中，你更倾向于？",
+                options: [
+                    "自然享受，根据情境和心情表达亲密",
+                    "渴望频繁的身体接触，这是你感受爱的重要方式",
+                    "保持适度，认为过多的亲密接触会让人窒息",
+                    "时而渴望亲密，时而又想保持距离"
+                ],
+                scores: [
+                    { anxiety: 1, avoidance: 1, expression: 3, sensitivity: 2, independence: 2, integration: 3 },
+                    { anxiety: 3, avoidance: 1, expression: 3, sensitivity: 4, independence: 1, integration: 4 },
+                    { anxiety: 1, avoidance: 4, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 3, expression: 2, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "你保留个人秘密（如一些小嗜好、过往经历）的边界在哪里？",
+                options: [
+                    "分享大部分事情，但保留一些纯粹个人的空间",
+                    "几乎希望完全透明，也期待对方如此",
+                    "认为每个人都有权保留自己的秘密",
+                    "想完全坦诚但又害怕暴露太多会受伤"
+                ],
+                scores: [
+                    { anxiety: 1, avoidance: 2, expression: 3, sensitivity: 1, independence: 3, integration: 2 },
+                    { anxiety: 3, avoidance: 1, expression: 4, sensitivity: 3, independence: 1, integration: 4 },
+                    { anxiety: 1, avoidance: 4, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 2, expression: 2, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "当你为伴侣精心准备了一份礼物，但对方的反应比较平淡时，你会？",
+                options: [
+                    "稍感失望，但会直接询问对方是否喜欢这个礼物",
+                    "非常受伤，觉得自己的心意没有被珍视",
+                    "不太在意，送礼是自己的心意表达，不期待特定反应",
+                    "内心不安，反复思考是否选错了礼物或做错了什么"
+                ],
+                scores: [
+                    { anxiety: 2, avoidance: 1, expression: 3, sensitivity: 2, independence: 2, integration: 2 },
+                    { anxiety: 4, avoidance: 1, expression: 2, sensitivity: 4, independence: 1, integration: 3 },
+                    { anxiety: 1, avoidance: 3, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 2, expression: 2, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "你如何理解'信任'在一段关系中的含义？",
+                options: [
+                    "相信对方的品格和承诺，但也接受人性的不完美",
+                    "期望完全忠诚和透明，任何隐瞒都会破坏信任",
+                    "给予对方自由，相信各自会做出负责任的选择",
+                    "渴望完全信任但又难以真正做到，常会验证"
+                ],
+                scores: [
+                    { anxiety: 1, avoidance: 1, expression: 2, sensitivity: 1, independence: 3, integration: 2 },
+                    { anxiety: 4, avoidance: 1, expression: 2, sensitivity: 4, independence: 1, integration: 3 },
+                    { anxiety: 1, avoidance: 3, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 2, expression: 2, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "如果伴侣提出一个你并不感兴趣的周末活动建议，你会？",
+                options: [
+                    "坦诚表达自己的偏好，同时愿意尝试或寻找折中方案",
+                    "勉强同意但可能会在过程中表现出不情愿",
+                    "直接拒绝，提议做各自喜欢的事情",
+                    "同意参加但内心不满，或找借口推脱"
+                ],
+                scores: [
+                    { anxiety: 1, avoidance: 1, expression: 3, sensitivity: 1, independence: 2, integration: 3 },
+                    { anxiety: 3, avoidance: 1, expression: 2, sensitivity: 3, independence: 1, integration: 3 },
+                    { anxiety: 1, avoidance: 4, expression: 2, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 2, expression: 1, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "你脑海中'理想爱情'的画面，最强调以下哪个元素？",
+                options: [
+                    "相互尊重、支持成长的伙伴关系",
+                    "灵魂共鸣、激情四溢的深刻联结",
+                    "彼此独立但又相互陪伴的轻松关系",
+                    "完全融合但又保持自我的完美平衡"
+                ],
+                scores: [
+                    { anxiety: 1, avoidance: 1, expression: 2, sensitivity: 1, independence: 3, integration: 3 },
+                    { anxiety: 3, avoidance: 1, expression: 3, sensitivity: 4, independence: 1, integration: 4 },
+                    { anxiety: 1, avoidance: 4, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 2, expression: 2, sensitivity: 4, independence: 2, integration: 3 }
+                ]
+            },
+            {
+                text: "当你发现伴侣有一个你无法忍受的坏习惯时，你的处理方式是？",
+                options: [
+                    "选择合适的时机坦诚沟通，寻求双方都能接受的解决方案",
+                    "立即表达不满，希望对方马上改变",
+                    "尽量忽略，认为每个人都有自己的习惯",
+                    "内心纠结，不知是否该指出，担心引发冲突"
+                ],
+                scores: [
+                    { anxiety: 1, avoidance: 1, expression: 3, sensitivity: 2, independence: 2, integration: 3 },
+                    { anxiety: 4, avoidance: 1, expression: 3, sensitivity: 4, independence: 1, integration: 2 },
+                    { anxiety: 1, avoidance: 3, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 2, expression: 1, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "在关系稳定后，你如何平衡'二人世界'与'个人社交圈'？",
+                options: [
+                    "保持健康的平衡，既有共同时间也保留个人空间",
+                    "希望大部分时间都与伴侣在一起",
+                    "更重视个人社交圈，认为伴侣只是生活的一部分",
+                    "在独处和共处之间难以找到平衡，常感矛盾"
+                ],
+                scores: [
+                    { anxiety: 1, avoidance: 1, expression: 2, sensitivity: 1, independence: 3, integration: 3 },
+                    { anxiety: 3, avoidance: 1, expression: 2, sensitivity: 3, independence: 1, integration: 4 },
+                    { anxiety: 1, avoidance: 4, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 3, expression: 2, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "你认为一段健康的关系中，争吵扮演着什么角色？",
+                options: [
+                    "是正常的一部分，能帮助双方更了解彼此",
+                    "是关系出现问题的危险信号，应尽量避免",
+                    "是意见不合的自然表达，但不应过于频繁",
+                    "是令人焦虑的事件，可能意味着关系不稳定"
+                ],
+                scores: [
+                    { anxiety: 1, avoidance: 1, expression: 3, sensitivity: 1, independence: 2, integration: 2 },
+                    { anxiety: 3, avoidance: 1, expression: 2, sensitivity: 3, independence: 1, integration: 3 },
+                    { anxiety: 1, avoidance: 3, expression: 2, sensitivity: 1, independence: 3, integration: 1 },
+                    { anxiety: 4, avoidance: 2, expression: 1, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "当你需要做出一个重大人生决定时，伴侣的意见对你而言意味着？",
+                options: [
+                    "重要的参考，但最终决定权在自己",
+                    "至关重要的因素，几乎可以影响最终决定",
+                    "会听取，但不太会影响自己的判断",
+                    "非常重视，但常在自己的想法和对方意见间纠结"
+                ],
+                scores: [
+                    { anxiety: 1, avoidance: 1, expression: 2, sensitivity: 1, independence: 3, integration: 2 },
+                    { anxiety: 3, avoidance: 1, expression: 2, sensitivity: 3, independence: 1, integration: 4 },
+                    { anxiety: 1, avoidance: 4, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 2, expression: 2, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "你如何感知和回应伴侣的情绪需求？",
+                options: [
+                    "能够敏锐察觉并给予适当的支持和空间",
+                    "非常关注并常常过度卷入对方的情绪",
+                    "给予对方处理情绪的空间，不过度干预",
+                    "能察觉但不确定如何回应，常感无所适从"
+                ],
+                scores: [
+                    { anxiety: 1, avoidance: 1, expression: 3, sensitivity: 3, independence: 2, integration: 3 },
+                    { anxiety: 3, avoidance: 1, expression: 3, sensitivity: 4, independence: 1, integration: 4 },
+                    { anxiety: 1, avoidance: 3, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 2, expression: 2, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "如果一段对你非常重要的关系最终结束了，你复盘时会最关注什么？",
+                options: [
+                    "关系中的经验教训，以及如何成长",
+                    "自己的不足和错误，反复思考'如果当时...'",
+                    "双方的兼容性问题，以及早该注意的红旗",
+                    "被伤害的感觉，以及如何避免再次受伤"
+                ],
+                scores: [
+                    { anxiety: 1, avoidance: 1, expression: 2, sensitivity: 1, independence: 3, integration: 2 },
+                    { anxiety: 4, avoidance: 1, expression: 2, sensitivity: 4, independence: 1, integration: 3 },
+                    { anxiety: 1, avoidance: 3, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 2, expression: 2, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "你认为在长期关系中，保持吸引力的关键是什么？",
+                options: [
+                    "共同成长和不断发现彼此的新面向",
+                    "维持强烈的激情和情感联结",
+                    "保持各自的独立性和神秘感",
+                    "在亲密与独立间找到难以把握的平衡点"
+                ],
+                scores: [
+                    { anxiety: 1, avoidance: 1, expression: 2, sensitivity: 1, independence: 3, integration: 3 },
+                    { anxiety: 3, avoidance: 1, expression: 3, sensitivity: 3, independence: 1, integration: 4 },
+                    { anxiety: 1, avoidance: 4, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 3, expression: 2, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            },
+            {
+                text: "回顾你的情感经历，你最难忍受的伴侣行为通常与什么有关？",
+                options: [
+                    "不尊重、不诚实或缺乏责任感",
+                    "冷漠、疏远或情感投入不足",
+                    "过度依赖、控制或侵占个人空间",
+                    "反复无常、难以预测或承诺恐惧"
+                ],
+                scores: [
+                    { anxiety: 2, avoidance: 1, expression: 2, sensitivity: 2, independence: 3, integration: 2 },
+                    { anxiety: 4, avoidance: 1, expression: 2, sensitivity: 4, independence: 1, integration: 3 },
+                    { anxiety: 1, avoidance: 4, expression: 1, sensitivity: 1, independence: 4, integration: 1 },
+                    { anxiety: 4, avoidance: 2, expression: 2, sensitivity: 4, independence: 2, integration: 2 }
+                ]
+            }
+        ];
+
+        // 初始化变量
+        let currentQuestion = 0;
+        let answers = new Array(questions.length).fill(null);
+        
+        // DOM元素
+        const welcomePage = document.getElementById('welcome-page');
+        const testPage = document.getElementById('test-page');
+        const resultPage = document.getElementById('result-page');
+        const questionsContainer = document.getElementById('questions');
+        const progressBar = document.getElementById('progress');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const startBtn = document.getElementById('start-btn');
+        
+        // 初始化测试
+        function initTest() {
+            renderQuestions();
+            updateProgress();
+            updateNavigation();
+        }
+        
+        // 渲染问题
+        function renderQuestions() {
+            questionsContainer.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                questionElement.style.display = index === currentQuestion ? 'block' : 'none';
+                
+                questionElement.innerHTML = `
+                    <div>
+                        <span class="question-number">${index + 1}</span>
+                        <span class="question-text">${question.text}</span>
+                    </div>
+                    <div class="options">
+                        ${question.options.map((option, optIndex) => `
+                            <div class="option" data-index="${optIndex}">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                questionsContainer.appendChild(questionElement);
+                
+                // 添加选项点击事件
+                const options = questionElement.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.addEventListener('click', () => {
+                        // 移除其他选项的选中状态
+                        options.forEach(opt => opt.classList.remove('selected'));
+                        // 选中当前选项
+                        option.classList.add('selected');
+                        // 保存答案
+                        answers[index] = parseInt(option.getAttribute('data-index'));
+                        // 更新导航按钮状态
+                        updateNavigation();
+                    });
+                });
+                
+                // 如果已有答案，恢复选中状态
+                if (answers[index] !== null) {
+                    options[answers[index]].classList.add('selected');
+                }
+            });
+        }
+        
+        // 更新进度条
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+        
+        // 更新导航按钮状态
+        function updateNavigation() {
+            // 上一题按钮
+            prevBtn.style.display = currentQuestion === 0 ? 'none' : 'inline-block';
+            
+            // 下一题/提交按钮
+            const hasAnswer = answers[currentQuestion] !== null;
+            nextBtn.style.display = currentQuestion < questions.length - 1 ? 'inline-block' : 'none';
+            submitBtn.style.display = currentQuestion === questions.length - 1 && hasAnswer ? 'inline-block' : 'none';
+            
+            // 禁用/启用按钮
+            nextBtn.disabled = !hasAnswer;
+            submitBtn.disabled = !hasAnswer;
+        }
+        
+        // 显示特定问题
+        function showQuestion(index) {
+            document.querySelectorAll('.question').forEach((question, qIndex) => {
+                question.style.display = qIndex === index ? 'block' : 'none';
+            });
+            currentQuestion = index;
+            updateProgress();
+            updateNavigation();
+        }
+        
+        // 下一题
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                showQuestion(currentQuestion + 1);
+            }
+        }
+        
+        // 上一题
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                showQuestion(currentQuestion - 1);
+            }
+        }
+        
+        // 计算测试结果
+        function calculateResult() {
+            // 初始化维度分数
+            const dimensionScores = {
+                anxiety: 0,      // 焦虑感
+                avoidance: 0,    // 回避性
+                expression: 0,   // 表达性
+                sensitivity: 0,  // 敏感性
+                independence: 0, // 独立性
+                integration: 0   // 融合性
+            };
+            
+            // 根据答案计算各维度得分
+            let answeredCount = 0;
+            answers.forEach((answer, index) => {
+                if (answer !== null && questions[index].scores) {
+                    const score = questions[index].scores[answer];
+                    dimensionScores.anxiety += score.anxiety || 0;
+                    dimensionScores.avoidance += score.avoidance || 0;
+                    dimensionScores.expression += score.expression || 0;
+                    dimensionScores.sensitivity += score.sensitivity || 0;
+                    dimensionScores.independence += score.independence || 0;
+                    dimensionScores.integration += score.integration || 0;
+                    answeredCount++;
+                }
+            });
+            
+            // 计算平均分（基于已回答的问题数量）
+            if (answeredCount > 0) {
+                Object.keys(dimensionScores).forEach(key => {
+                    dimensionScores[key] = Math.round((dimensionScores[key] / answeredCount) * 5);
+                });
+            }
+            
+            console.log("计算得分:", dimensionScores); // 调试用
+            
+            // 确定主导人格类型
+            let personalityType, personalitySubtitle, personalityDescription;
+            
+            // 根据焦虑感和回避性得分确定主要类型
+            const anxietyScore = dimensionScores.anxiety;
+            const avoidanceScore = dimensionScores.avoidance;
+            
+            if (anxietyScore <= 12 && avoidanceScore <= 12) {
+                personalityType = "安全共建型伴侣";
+                personalitySubtitle = "理性务实的人生合伙人";
+                personalityDescription = "你在关系中情绪稳定，善于沟通，能够坦诚表达需求，也能理性处理冲突。你视关系为需要共同经营的项目，是伴侣可靠的'人生合伙人'。";
+            } else if (anxietyScore > 12 && avoidanceScore <= 12) {
+                personalityType = "焦虑洞察型伴侣";
+                personalitySubtitle = "敏感细腻的情感侦探";
+                personalityDescription = "你对关系有高度渴望，对细节极其敏感，能察觉伴侣情绪的微小变化。你极度渴望亲密，但容易因害怕失去而陷入猜疑，是关系中的'情感侦探'。";
+            } else if (anxietyScore <= 12 && avoidanceScore > 12) {
+                personalityType = "回避自足型伴侣";
+                personalitySubtitle = "精神独立的自由灵魂";
+                personalityDescription = "你高度独立，拥有丰富的内心世界，认为独处也很快乐。你享受个人空间和自由，伴侣对你而言是'锦上添花'的存在，但过度的亲密会让你感到压力。";
+            } else {
+                personalityType = "矛盾迷茫型伴侣";
+                personalitySubtitle = "在靠近与远离间徘徊";
+                personalityDescription = "你的内心充满矛盾，既渴望深刻的亲密，又害怕受伤而想要逃离。这种'拉-推'模式让你和伴侣都感到困惑，是关系中的'难解谜题'。";
+            }
+            
+            return {
+                dimensionScores,
+                personalityType,
+                personalitySubtitle,
+                personalityDescription
+            };
+        }
+        
+        // 显示测试结果
+        function showResult() {
+            const result = calculateResult();
+            
+            // 更新结果页面内容
+            document.getElementById('personality-type').textContent = result.personalityType;
+            document.getElementById('personality-subtitle').textContent = result.personalitySubtitle;
+            document.getElementById('personality-description').textContent = result.personalityDescription;
+            
+            // 绘制雷达图
+            drawRadarChart(result.dimensionScores);
+            
+            // 更新维度详情
+            updateDimensionDetails(result.dimensionScores);
+            
+            // 更新优势、指导和方法论
+            updateStrengths(result);
+            updateGuidance(result);
+            updateMethods(result);
+            
+            // 显示结果页面
+            testPage.style.display = 'none';
+            resultPage.style.display = 'block';
+        }
+        
+        // 绘制雷达图
+        function drawRadarChart(scores) {
+            const canvas = document.getElementById('radarCanvas');
+            const ctx = canvas.getContext('2d');
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = Math.min(centerX, centerY) * 0.7;
+            const dimensions = [
+                { name: '焦虑感', score: scores.anxiety },
+                { name: '回避性', score: scores.avoidance },
+                { name: '表达性', score: scores.expression },
+                { name: '敏感性', score: scores.sensitivity },
+                { name: '独立性', score: scores.independence },
+                { name: '融合性', score: scores.integration }
+            ];
+            
+            // 清除画布
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 绘制网格
+            ctx.strokeStyle = '#dfe6e9';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+            ctx.lineWidth = 1;
+            
+            // 绘制5个同心多边形
+            for (let i = 5; i > 0; i--) {
+                ctx.beginPath();
+                for (let j = 0; j < dimensions.length; j++) {
+                    const angle = (Math.PI * 2 * j / dimensions.length) - Math.PI / 2;
+                    const pointRadius = radius * (i / 5);
+                    const x = centerX + Math.cos(angle) * pointRadius;
+                    const y = centerY + Math.sin(angle) * pointRadius;
+                    
+                    if (j === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                }
+                ctx.closePath();
+                ctx.stroke();
+            }
+            
+            // 绘制维度轴
+            ctx.strokeStyle = '#b2bec3';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < dimensions.length; i++) {
+                const angle = (Math.PI * 2 * i / dimensions.length) - Math.PI / 2;
+                const x = centerX + Math.cos(angle) * radius;
+                const y = centerY + Math.sin(angle) * radius;
+                
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+                
+                // 绘制维度标签
+                ctx.fillStyle = '#2d3436';
+                ctx.font = '14px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                
+                const labelX = centerX + Math.cos(angle) * (radius + 30);
+                const labelY = centerY + Math.sin(angle) * (radius + 30);
+                ctx.fillText(dimensions[i].name, labelX, labelY);
+            }
+            
+            // 绘制数据多边形
+            ctx.fillStyle = 'rgba(255, 107, 149, 0.3)';
+            ctx.strokeStyle = '#ff6b95';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            
+            for (let i = 0; i < dimensions.length; i++) {
+                const angle = (Math.PI * 2 * i / dimensions.length) - Math.PI / 2;
+                // 将分数映射到半径 (假设最高分25)
+                const scoreRadius = radius * (dimensions[i].score / 25);
+                const x = centerX + Math.cos(angle) * scoreRadius;
+                const y = centerY + Math.sin(angle) * scoreRadius;
+                
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+            
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            
+            // 绘制数据点
+            ctx.fillStyle = '#ff6b95';
+            for (let i = 0; i < dimensions.length; i++) {
+                const angle = (Math.PI * 2 * i / dimensions.length) - Math.PI / 2;
+                const scoreRadius = radius * (dimensions[i].score / 25);
+                const x = centerX + Math.cos(angle) * scoreRadius;
+                const y = centerY + Math.sin(angle) * scoreRadius;
+                
+                ctx.beginPath();
+                ctx.arc(x, y, 4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        // 更新维度详情
+        function updateDimensionDetails(scores) {
+            const dimensionsContainer = document.getElementById('dimensions');
+            dimensionsContainer.innerHTML = '';
+            
+            const dimensions = [
+                { 
+                    name: '焦虑感', 
+                    score: scores.anxiety,
+                    description: '衡量你对关系稳定性、被抛弃或不被重视的担忧程度。'
+                },
+                { 
+                    name: '回避性', 
+                    score: scores.avoidance,
+                    description: '衡量你对亲密、依赖和情感表达的舒适度，分数越高越倾向于保持独立和距离。'
+                },
+                { 
+                    name: '表达性', 
+                    score: scores.expression,
+                    description: '衡量你主动表达情感与需求的频率和方式。'
+                },
+                { 
+                    name: '敏感性', 
+                    score: scores.sensitivity,
+                    description: '衡量你对伴侣行为、情绪和关系变化的觉察与反应强度。'
+                },
+                { 
+                    name: '独立性', 
+                    score: scores.independence,
+                    description: '衡量你对个人空间、自主决策和自我价值感的需求程度。'
+                },
+                { 
+                    name: '融合性', 
+                    score: scores.integration,
+                    description: '衡量你渴望与伴侣在兴趣、社交圈和未来目标上融合的程度。'
+                }
+            ];
+            
+            dimensions.forEach(dim => {
+                const dimensionElement = document.createElement('div');
+                dimensionElement.className = 'dimension';
+                
+                dimensionElement.innerHTML = `
+                    <div class="dimension-title">
+                        <div class="dimension-icon">${Math.round(dim.score)}</div>
+                        <h4>${dim.name}</h4>
+                        <div class="dimension-score">${dim.score}/25</div>
+                    </div>
+                    <p>${dim.description}</p>
+                    <div class="dimension-progress">
+                        <span>低</span>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: ${(dim.score / 25) * 100}%"></div>
+                        </div>
+                        <span>高</span>
+                        <div class="score">${dim.score}分</div>
+                    </div>
+                `;
+                
+                dimensionsContainer.appendChild(dimensionElement);
+            });
+        }
+        
+        // 更新优势列表
+        function updateStrengths(result) {
+            const strengthsList = document.getElementById('strengths-list');
+            strengthsList.innerHTML = '';
+            
+            // 根据人格类型随机选择3个优势
+            let allStrengths = [];
+            
+            if (result.personalityType.includes('安全')) {
+                allStrengths = [
+                    "情绪稳定，能为关系提供安全感和稳定基础",
+                    "沟通能力强，能有效表达需求并解决冲突",
+                    "既保持独立又善于建立健康的情感联结",
+                    "信任伴侣，不轻易猜疑或过度反应",
+                    "能够平衡个人需求与关系需求",
+                    "理性务实，能客观看待关系中的问题",
+                    "善于支持伴侣成长，不控制不依赖",
+                    "能够建立健康的边界，尊重彼此空间"
+                ];
+            } else if (result.personalityType.includes('焦虑')) {
+                allStrengths = [
+                    "对关系高度投入，愿意为爱付出和努力",
+                    "情感丰富，能创造深刻而充满激情的亲密体验",
+                    "对伴侣情绪变化敏感，能及时回应对方需求",
+                    "重视承诺，对关系忠诚且专一",
+                    "表达能力强，能够清晰传达自己的感受",
+                    "注重细节，能察觉关系中微妙的变化",
+                    "富有同情心，能够理解伴侣的情感需求",
+                    "关系导向，将亲密关系放在重要位置"
+                ];
+            } else if (result.personalityType.includes('回避')) {
+                allStrengths = [
+                    "独立自主，不过度依赖伴侣保持自我完整",
+                    "尊重个人空间，也给伴侣充分的自由和尊重",
+                    "理性务实，能客观看待关系问题和挑战",
+                    "内心世界丰富，能够享受独处和自我反思",
+                    "情绪稳定，不易被关系波动过度影响",
+                    "自我价值感强，不依赖外部认可",
+                    "能够建立清晰的个人边界",
+                    "在压力下保持冷静，不易情绪化反应"
+                ];
+            } else if (result.personalityType.includes('矛盾')) {
+                allStrengths = [
+                    "对关系有深刻的理解和反思能力",
+                    "能够体验和表达复杂多层次的情感",
+                    "对亲密与距离的平衡有独特而深刻的见解",
+                    "一旦突破障碍，能建立非常深刻的情感联结",
+                    "情感敏锐，能察觉关系中微妙动态",
+                    "富有创造力，能为关系带来新鲜视角",
+                    "适应性强，能够应对关系中的变化",
+                    "自我觉察能力强，能够识别自己的情感模式"
+                ];
+            }
+            
+            // 随机选择3个优势
+            const selectedStrengths = getRandomItems(allStrengths, 3);
+            
+            selectedStrengths.forEach((strength, index) => {
+                const strengthElement = document.createElement('div');
+                strengthElement.className = 'strength-item';
+                
+                strengthElement.innerHTML = `
+                    <div class="strength-icon">${index + 1}</div>
+                    <div>
+                        <h4>关系优势 ${index + 1}</h4>
+                        <p>${strength}</p>
+                    </div>
+                `;
+                
+                strengthsList.appendChild(strengthElement);
+            });
+        }
+        
+        // 更新个性化指导
+        function updateGuidance(result) {
+            const guidanceList = document.getElementById('guidance-list');
+            guidanceList.innerHTML = '';
+            
+            let allGuidance = [];
+            
+            if (result.personalityType.includes('安全')) {
+                allGuidance = [
+                    {
+                        title: "关系初期指导",
+                        content: "你的稳定性是巨大优势，但注意不要过早承担'治疗师'角色，保持关系的对等性。尝试在分享安全感的同时，也适当展示自己的脆弱面，让伴侣感受到真实的你。"
+                    },
+                    {
+                        title: "关系稳定期建议",
+                        content: "继续维护健康的个人边界，同时用你的稳定性支持伴侣成长，避免单方面付出。定期进行'关系健康检查'，确保双方需求都得到满足。"
+                    },
+                    {
+                        title: "冲突处理策略",
+                        content: "利用你的沟通优势，引导伴侣表达真实感受，共同面对困难，而非独自承担。学习识别伴侣的沟通风格差异，调整自己的表达方式。"
+                    },
+                    {
+                        title: "长期关系维护",
+                        content: "虽然你善于经营关系，但仍需保持新鲜感。定期尝试新活动，创造共同回忆，防止关系陷入舒适但乏味的 routine。"
+                    },
+                    {
+                        title: "个人成长方向",
+                        content: "继续发展个人兴趣和社交圈，避免过度投入关系而忽视自我成长。健康的独立性会让你的关系更加丰富多元。"
+                    }
+                ];
+            } else if (result.personalityType.includes('焦虑')) {
+                allGuidance = [
+                    {
+                        title: "情绪管理技巧",
+                        content: "练习在情绪激动时'暂停一下'，给自己和伴侣一些空间，避免因小事过度反应。尝试深呼吸或短暂离开情境，等平静后再沟通。"
+                    },
+                    {
+                        title: "自我价值建立",
+                        content: "培养个人兴趣爱好，建立不依赖关系的自我价值感，减少对伴侣的过度关注。每天记录自己的成就和优点，强化自我认同。"
+                    },
+                    {
+                        title: "沟通方式优化",
+                        content: "学习区分事实与想象，避免灾难化思维，用'我感到...'句式表达需求而非指责。练习客观描述事实，而非主观解读意图。"
+                    },
+                    {
+                        title: "安全感建立",
+                        content: "与伴侣共同制定关系中的安全规则，如定期沟通时间、冲突解决方式等，减少不确定性带来的焦虑。"
+                    },
+                    {
+                        title: "信任培养方法",
+                        content: "练习给予伴侣适度的信任空间，从小事开始逐步建立信任感。记录伴侣的可靠行为，作为信任的客观依据。"
+                    }
+                ];
+            } else if (result.personalityType.includes('回避')) {
+                allGuidance = [
+                    {
+                        title: "情感表达练习",
+                        content: "尝试小步自我敞开，每周分享一个个人想法或感受，从低风险话题开始。你会发现适度的依赖并不会摧毁独立。"
+                    },
+                    {
+                        title: "亲密感建立",
+                        content: "主动规划一些共同活动，平衡个人空间与共享时光，让伴侣感受到你的投入。从小而频繁的连接开始，逐步建立亲密习惯。"
+                    },
+                    {
+                        title: "冲突应对策略",
+                        content: "当冲突发生时，练习停留在对话中而非逃避，表达你的需求而非直接撤退。设定'安全词'，在感到 overwhelmed 时使用。"
+                    },
+                    {
+                        title: "情感词汇扩展",
+                        content: "学习更丰富的情感词汇，更精确地识别和表达内心感受。写情感日记，练习将模糊的感觉转化为具体词语。"
+                    },
+                    {
+                        title: "依赖健康度把握",
+                        content: "理解适度依赖是健康关系的组成部分，而非弱点。尝试在小事上寻求帮助，体验相互支持的积极感受。"
+                    }
+                ];
+            } else if (result.personalityType.includes('矛盾')) {
+                allGuidance = [
+                    {
+                        title: "模式觉察训练",
+                        content: "认识到自己的矛盾模式，在想要靠近或逃离时，先停下来思考真实的需求是什么。记录情绪波动时的想法和触发因素。"
+                    },
+                    {
+                        title: "一致性沟通培养",
+                        content: "建立稳定的沟通仪式，如每周分享感受，帮助你在安全框架内表达情感。学习同时表达亲密需求和独立需求的方法。"
+                    },
+                    {
+                        title: "情感调节技巧",
+                        content: "练习情绪调节策略，如正念冥想、情绪日记等，帮助你在情感波动时保持内在稳定。识别情绪触发点，提前准备应对策略。"
+                    },
+                    {
+                        title: "关系安全感建立",
+                        content: "与伴侣共同创建关系中的安全基地，明确彼此的边界和期望。建立可预测的互动模式，减少不确定性带来的焦虑。"
+                    },
+                    {
+                        title: "自我整合路径",
+                        content: "探索矛盾背后的深层需求，可能是对完美关系的期待或对受伤的恐惧。考虑寻求专业支持，整合内在冲突，建立更一致的关系模式。"
+                    }
+                ];
+            }
+            
+            // 随机选择3个指导
+            const selectedGuidance = getRandomItems(allGuidance, 3);
+            
+            selectedGuidance.forEach((item, index) => {
+                const guidanceElement = document.createElement('div');
+                guidanceElement.className = 'guidance-item';
+                
+                guidanceElement.innerHTML = `
+                    <div class="guidance-icon">${index + 1}</div>
+                    <div>
+                        <h4>${item.title}</h4>
+                        <p>${item.content}</p>
+                    </div>
+                `;
+                
+                guidanceList.appendChild(guidanceElement);
+            });
+        }
+        
+        // 更新实用方法论
+        function updateMethods(result) {
+            const methodsList = document.getElementById('methods-list');
+            methodsList.innerHTML = '';
+            
+            let allMethods = [];
+            
+            if (result.personalityType.includes('安全')) {
+                allMethods = [
+                    "定期关系检查：每月安排一次'关系对话'，在轻松环境中讨论双方的感受、需求和关系满意度，使用'开始、停止、继续'框架。",
+                    "共同成长计划：一起学习新技能或培养共同爱好，保持关系的新鲜感和成长性，如每月尝试一次新活动或共同读一本书。",
+                    "感恩练习：每天记录一件感激伴侣的小事，强化积极关注，周末分享彼此的感恩清单，增强关系正能量。",
+                    "情感存款概念：将关系中的积极互动视为'情感存款'，定期'存入'赞美、支持和关爱，建立关系 resilience。",
+                    "未来愿景共创：每年一起规划关系愿景板，可视化共同目标和梦想，确保关系方向一致且充满期待。",
+                    "冲突解决仪式：建立固定的冲突解决流程，如先各自冷静10分钟，然后轮流表达感受，最后共同寻找解决方案。"
+                ];
+            } else if (result.personalityType.includes('焦虑')) {
+                allMethods = [
+                    "情绪日记：记录情绪波动时的想法、事实和证据，培养客观视角，区分事实与想象，减少灾难化思维。",
+                    "自我安抚技巧：学习深呼吸、正念冥想、渐进式肌肉放松等缓解焦虑的方法，建立个人情绪调节工具包。",
+                    "需求明确化：练习用'我需要...'直接表达需求，而非测试或暗示，同时学习接受'不'作为有效答案。",
+                    "事实核查练习：当产生怀疑或不安时，列出支持和不支持你想法的客观证据，培养理性思考习惯。",
+                    "安全基地可视化：想象关系如安全港湾，风暴会过去但港湾始终存在，强化内在安全感。",
+                    "注意力转移法：当过度关注关系时，设定'担忧时间'，其他时间强制转移注意力到个人兴趣或工作上。"
+                ];
+            } else if (result.personalityType.includes('回避')) {
+                allMethods = [
+                    "渐进式敞开：每周分享一个个人想法或感受，从低风险话题开始，逐步建立表达习惯和信任感。",
+                    "共同目标设定：一起规划短期和长期目标，增强关系凝聚力和共同方向感，从小目标开始逐步推进。",
+                    "情感词汇表：扩展情感词汇，更精确地识别和表达内心感受，使用情感轮盘帮助识别复杂情绪。",
+                    "亲密时刻规划：定期安排无干扰的优质时间，但提前设定时间限制，确保既有连接又有个人空间。",
+                    "需求表达练习：学习清晰表达个人需求和边界，同时尊重伴侣的需求，寻找双方都能接受的平衡点。",
+                    "情感记忆库：共同创建积极情感记忆库，记录关系中的美好时刻，在困难时期回顾以增强连接感。"
+                ];
+            } else if (result.personalityType.includes('矛盾')) {
+                allMethods = [
+                    "模式觉察日记：记录想要靠近或逃离的瞬间，识别触发因素和情绪变化模式，建立早期预警系统。",
+                    "安全基地练习：与伴侣商定一个安全词，当感到 overwhelmed 时使用，暂停对话但不中断连接。",
+                    "一致性沟通训练：学习同时表达亲密需求和独立需求的方法，使用'我既需要...也需要...'句式。",
+                    "情绪调节策略：开发个人情绪调节工具包，包括运动、艺术表达、大自然接触等健康出口。",
+                    "关系节奏调整：尝试建立可预测的关系节奏，如固定联系时间与独处时间，减少不确定性焦虑。",
+                    "内在对话重构：识别和挑战自我否定的内在对话，用更 compassionate 和平衡的语句替代。"
+                ];
+            }
+            
+            // 随机选择3个方法
+            const selectedMethods = getRandomItems(allMethods, 3);
+            
+            selectedMethods.forEach((method, index) => {
+                const methodElement = document.createElement('div');
+                methodElement.className = 'method-item';
+                
+                methodElement.innerHTML = `
+                    <div class="method-icon">${index + 1}</div>
+                    <div>
+                        <h4>行动方法 ${index + 1}</h4>
+                        <p>${method}</p>
+                    </div>
+                `;
+                
+                methodsList.appendChild(methodElement);
+            });
+        }
+        
+        // 从数组中随机选择指定数量的项目
+        function getRandomItems(array, count) {
+            const shuffled = [...array].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+        
+        // 事件监听
+        startBtn.addEventListener('click', () => {
+            welcomePage.style.display = 'none';
+            testPage.style.display = 'block';
+            initTest();
+        });
+        
+        prevBtn.addEventListener('click', prevQuestion);
+        nextBtn.addEventListener('click', nextQuestion);
+        submitBtn.addEventListener('click', showResult);
+    </script>
+</body>
+</html>
